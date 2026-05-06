@@ -24,7 +24,8 @@ import { DashboardModule } from './dashboard/dashboard.module';
       password: process.env.DB_PASSWORD,
       database: process.env.DB_DATABASE,
       entities: [__dirname + '/**/*.entity{.ts,.js}'],
-      synchronize: true,
+      migrations: [__dirname + '/migrations/**/*{.ts,.js}'],
+      synchronize: false,
       logging: true,
     }),
 
