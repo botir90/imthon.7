@@ -4,7 +4,9 @@ import {
   Column,
   CreateDateColumn,
   UpdateDateColumn,
+  BeforeInsert,
 } from 'typeorm';
+import * as bcrypt from 'bcryptjs';
 
 @Entity('students')
 export class Student {
@@ -13,6 +15,12 @@ export class Student {
 
   @Column()
   fullName: string;
+
+  @Column({ unique: true })
+  login: string;
+
+  @Column()
+  password: string;
 
   @Column()
   phone: string;
@@ -34,6 +42,14 @@ export class Student {
 
   @Column({ nullable: true })
   groupId: number;
+
+  @BeforeInsert()
+  async hashPassword() {
+    if (this.password) {
+      const bcrypt = require('bcryptjs');
+      this.password = await bcrypt.hash(this.password, 10);
+    }
+  }
 
   @CreateDateColumn()
   createdAt: Date;

@@ -11,11 +11,12 @@ export class StudentsService {
     private readonly studentRepo: Repository<Student>,
   ) {}
 
-  async create(dto: CreateStudentDto, photo?: string): Promise<Student> {
-    const student = this.studentRepo.create({ ...dto, photo });
-    return await this.studentRepo.save(student);
-  }
-
+ async create(dto: CreateStudentDto, photo?: string): Promise<any> {
+  const student = this.studentRepo.create({ ...dto, photo });
+  await this.studentRepo.save(student);
+  const { password, ...result } = student;
+  return result;
+}
   async findAll(page = 1, limit = 10, search?: string) {
     const skip = (page - 1) * limit;
     const where: any = {};
